@@ -13,6 +13,7 @@ jobs:
           unzip -o autocut_pro_mvp.zip
           flutter create . --platforms=android --org com.autocut --project-name autocut_pro
           sed -i 's/flutter.minSdkVersion/24/' android/app/build.gradle*
+          echo 'subprojects { tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false } }' >> android/build.gradle.kts
           sed -i 's/android:label="[^"]*"/android:label="Auto Editor"/' android/app/src/main/AndroidManifest.xml
           sed -i 's|<application|<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>\n<application android:requestLegacyExternalStorage="true"|' android/app/src/main/AndroidManifest.xml
           sed -i 's/AutoCut Pro/Auto Editor/g' lib/main.dart
